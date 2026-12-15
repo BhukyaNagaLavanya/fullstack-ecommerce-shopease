@@ -1,0 +1,139 @@
+
+.profile-page {
+    min-height: 100vh;
+    background: #f7f7f7;
+    padding: 40px 20px;
+}
+
+.profile-page > h2 {
+    max-width: 750px;
+    margin: 0 auto 25px;
+    font-size: 27px;
+    color: #333;
+}
+
+.profile-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #f8e8f5;
+    color: #9f2089;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-card > h3 {
+    font-size: 23px;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.profile-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.profile-details {
+    text-align: left;
+}
+
+.profile-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 10px;
+    border-bottom: 1px solid #eee;
+    color: #9f2089;
+}
+
+.profile-detail-item span {
+    color: #888;
+    font-size: 13px;
+}
+
+.profile-detail-item p {
+    color: #333;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.profile-orders-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 28px auto 0;
+    padding: 13px 25px;
+    background: #9f2089;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.profile-orders-button:hover {
+    background: #851a72;
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        padding: 25px 18px;
+    }
+}
+
+
+.profile-avatar {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #f8e8f5;
+    color: #9f2089;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.camera-icon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 34px;
+    height: 34px;
+    background: #9f2089;
+    color: white;
+    border: 3px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.change-photo-text {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 15px;
+}

@@ -1,0 +1,74 @@
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+/* Background image with models */
+
+.hero-models {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-models img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* QR section */
+
+.hero-qr {
+  position: absolute;
+  left: 52%;
+  top: 18%;
+  text-align: center;
+  color: white;
+}
+
+.hero-qr p {
+  font-size: 17px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.hero-qr span {
+  color: #ffdf00;
+}
+
+.hero-qr img {
+  width: 170px;
+  height: 170px;
+  background: white;
+  padding: 5px;
+}
+
+/* Promotion section */
+
+.hero-promotion {
+  position: absolute;
+  left: 72%;
+  top: 20%;
+  color: white;
+  width: 25%;
+}
+
+.hero-promotion h1 {
+  font-size: 34px;
+  margin-bottom: 25px;
+}
+
+.hero-promotion button {
+  background: white;
+  color: #80005d;
+  border: none;
+  border-radius: 10px;
+  padding: 17px 35px;
+  font-size: 20px;
+  cursor: pointer;
+}

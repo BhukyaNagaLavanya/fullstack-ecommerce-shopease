@@ -1,0 +1,133 @@
+.signup-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f5f8;
+    padding: 30px;
+}
+.signup-container {
+    width: 850px;
+    min-height: 520px;
+    display: flex;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+.signup-left {
+    flex: 1;
+    background: linear-gradient(135deg, #9f2089, #d65ab9);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px;
+}
+.signup-left h1 {
+    font-size: 32px;
+    margin-bottom: 55px;
+}
+
+.signup-left h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.signup-left p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+.signup-right {
+    flex: 1;
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.signup-right h2 {
+    font-size: 27px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.signup-right > p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+.signup-right form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.signup-right input {
+    padding: 13px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+.signup-right input:focus {
+    border-color: #9f2089;
+}
+.signup-right form button {
+    padding: 14px;
+    background: #9f2089;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+.signup-right form button:hover {
+    background: #851970;
+}
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #666;
+}
+.login-link span {
+    color: #9f2089;
+    font-weight: 600;
+    margin-left: 5px;
+    cursor: pointer;
+}
+.signup-right > button{
+    background: transparent;
+    color: #9f2089;
+    border: 1px solid #9f2089;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+.signup-right > button:hover {
+    background: #9f2089;
+    color: white;
+}
+@media (max-width: 650px) {
+    .signup-container {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .signup-left {
+        padding: 25px;
+    }
+
+    .signup-left h1 {
+        margin-bottom: 20px;
+    }
+
+    .signup-right {
+        padding: 30px 25px;
+    }
+}

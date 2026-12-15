@@ -1,0 +1,39 @@
+.benefits-bg{
+    background-color:#fff3f8;
+    padding:4px;
+}
+.benefits{
+    display:flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin: 12px 5px;
+    padding: 2px 20px;
+    background-color: #fff;
+  border-radius: 6px;
+  border:1px solid plum;
+}
+.benefit-item{
+    display: flex;
+    gap:8px;
+    align-items: center;
+    flex:1;
+    justify-content: center;
+  padding: 4px 10px;
+  position: relative;
+}
+.benefit-item:not(:last-child)::after {
+  content: "|";
+  position: absolute;
+  right: 0;
+  color: plum;
+  font-size: 20px;
+}
+.benefit-item span{
+    font-size: 25px;
+}
+
+.benefit-item p{
+    font-size: 13px;
+    font-weight: 500;
+    margin:0;
+}

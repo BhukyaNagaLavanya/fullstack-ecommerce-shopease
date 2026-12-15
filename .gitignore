@@ -1,0 +1,27 @@
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# Java / Maven
+backend/target/
+backend/.env
+backend/.env.*
+
+# Secrets
+.env
+*.pem
+*.key
+
+# IDE files
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+
+# Operating system
+.DS_Store
+Thumbs.db

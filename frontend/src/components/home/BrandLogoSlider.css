@@ -1,0 +1,46 @@
+
+.brand-logo-section {
+  width: 100%;
+  overflow: hidden;
+  background: #f1e9ff;
+  padding: 25px 0;
+}
+
+.brand-logo-track {
+  display: flex;
+  width: max-content;
+  gap: 22px;
+  animation: brand-scroll 30s linear infinite;
+}
+.brand-logo-card{
+  width: 220px;
+  height: 110px;
+  flex-shrink:0;  
+  display:flex;
+  justify-content:center;
+  align-items: center;
+  background: white;
+  border-radius:12px; 
+  box-shadow:0 4px 12px rgba(0,0,0,0.04);
+  transition:transform 0.3s ease;
+}
+.brand-logo-card:hover{
+    transform:translateY(-7px);
+}
+.brand-logo-card img{
+    width:80%;
+    height:75%;
+    object-fit: contain;
+}
+.brand-logo-section:hover .brand-logo-track{
+    animation-play-state:paused;
+}
+@keyframes brand-scroll{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(calc(-50% - 11px));
+    }
+}
+

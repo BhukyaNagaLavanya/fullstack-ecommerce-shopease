@@ -1,0 +1,120 @@
+.order-tracking-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+ .order-tracking-page > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #9f2089;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.order-tracking-page h2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+  color: #333333;
+}
+
+.order-tracking-page h3 {
+  color: #444444;
+  margin: 12px 0;
+}
+
+.order-tracking-page > p {
+  color: #777777;
+  font-size: 14px;
+}
+
+.tracking-timeline {
+  margin-top: 35px;
+  position: relative;
+  padding-left: 10px;
+}
+
+.tracking-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 90px;
+  position: relative;
+}
+
+.tracking-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 27px;
+  width: 3px;
+  height: 63px;
+  background: #dddddd;
+}
+.tracking-step.completed:not(:last-child)::after {
+    background: #1c9b62;
+}
+
+.tracking-icon {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbbbbb;
+  background: #ffffff;
+  z-index: 1;
+}
+
+.tracking-icon.completed {
+  color: #1c9b62;
+}
+
+.tracking-step h4 {
+  margin: 2px 0 6px;
+  font-size: 16px;
+  color: #333333;
+}
+
+.tracking-step p {
+  margin: 0;
+  font-size: 13px;
+  color: #888888;
+}
+
+@media (max-width: 600px) {
+  .order-tracking-page {
+    margin: 15px;
+    padding: 18px;
+  }
+
+  .order-tracking-page h2 {
+    font-size: 22px;
+  }
+} 
+.cancelled-message {
+    margin-top: 30px;
+    padding: 20px;
+    background: #fff1f1;
+    border: 1px solid #f2caca;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.cancelled-message h3 {
+    color: #d32f2f;
+    margin-bottom: 8px;
+}
+
+.cancelled-message p {
+    color: #666666;
+    margin: 0;
+}
