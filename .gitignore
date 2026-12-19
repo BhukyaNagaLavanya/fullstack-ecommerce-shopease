@@ -25,3 +25,5 @@ backend/.env.*
 # Operating system
 .DS_Store
 Thumbs.db
+
+*.sql
