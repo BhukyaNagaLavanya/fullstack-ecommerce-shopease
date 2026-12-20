@@ -20,7 +20,7 @@ services:
       retries: 10
       start_period: 30s
   backend:
-    image: shopease-backend
+    image: nagalavanya/shopease-backend:v1
     container_name: shopease-backend
     restart: always
     ports:
@@ -36,7 +36,7 @@ services:
       mysql:
         condition: service_healthy
   frontend:
-    image: shopease-frontend
+    image: nagalavanya/shopease-frontend:v1
     container_name: shopease-frontend
     restart: always
     ports:
