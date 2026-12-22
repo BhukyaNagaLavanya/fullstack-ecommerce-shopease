@@ -6,20 +6,7 @@ import { useCart } from "../../context/CartContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import API_BASE_URL from "../../config/api";
 
-// Read a cookie by its name
-function getCookie(name) {
-    const cookies = document.cookie.split(";");
 
-    for (let cookie of cookies) {
-        const [cookieName, ...cookieValue] = cookie.trim().split("=");
-
-        if (cookieName === name) {
-            return decodeURIComponent(cookieValue.join("="));
-        }
-    }
-
-    return null;
-}
 
 // Get CSRF token
 async function getCsrfToken() {
@@ -27,19 +14,19 @@ async function getCsrfToken() {
         `${API_BASE_URL}/api/customers/csrf`,
         {
             method: "GET",
-            credentials: "include"
+            credentials: "include",
+            cache: "no-store"
         }
     );
-    
 
     if (!response.ok) {
         throw new Error("Unable to get CSRF token");
     }
 
-    const csrfToken = getCookie("XSRF-TOKEN");
+    const csrfToken = await response.text();
 
     if (!csrfToken) {
-        throw new Error("CSRF token cookie not found");
+        throw new Error("CSRF token not received");
     }
 
     return csrfToken;

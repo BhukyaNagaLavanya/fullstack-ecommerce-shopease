@@ -19,23 +19,18 @@ function Profile() {
             cache: "no-store"
         }
     );
-    
 
     if (!response.ok) {
         throw new Error("Failed to get CSRF token");
     }
 
-    const csrfCookie = document.cookie
-        .split("; ")
-        .find(cookie => cookie.startsWith("XSRF-TOKEN="));
+    const csrfToken = await response.text();
 
-    if (!csrfCookie) {
-        throw new Error("CSRF cookie not found");
+    if (!csrfToken) {
+        throw new Error("CSRF token not received");
     }
 
-    return decodeURIComponent(
-        csrfCookie.substring("XSRF-TOKEN=".length)
-    );
+    return csrfToken;
 };
  // Upload selected profile image
     const handleImageChange = async (event) => {

@@ -4,17 +4,6 @@ import "./Signup.css";
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 
-function getCookie(name){
-    const cookies=document.cookie.split(";");
-    for(let cookie of cookies){
-        let[cookieName,...cookieValue]=cookie.trim().split("=");
-        if(cookieName===name){
-            return decodeURIComponent(cookieValue.join("="));
-        }
-
-    }
-    return null;
-}
 
 async function getCsrfToken(){
     const response=await fetch(`${API_BASE_URL}/api/customers/csrf`,{
@@ -24,7 +13,7 @@ async function getCsrfToken(){
     if(!response.ok){
         throw new Error("unable to get csrf token");
     }
-    const csrfToken=getCookie("XSRF-TOKEN");
+    const csrfToken=await response.text();
     if(!csrfToken){
         throw new Error("CSRF token cookie not found");
     }
@@ -69,7 +58,7 @@ function Login() {
                     throw new Error(errorMessage.message||"Invalid email or password");
                 }
 
-                console.log("Login successful");
+                
              // Step 3: Get fresh CSRF token after login
             await getCsrfToken();
              // Step 4: Fetch complete customer profile
@@ -88,7 +77,7 @@ function Login() {
             // Step 5: Get complete customer details
             const customerData = await profileResponse.json();
 
-            console.log("Customer profile:", customerData);
+            
 
             // Step 6: Update AuthContext
             setCustomer(customerData);
@@ -98,7 +87,7 @@ function Login() {
 
         } 
             catch(error){
-                console.log("Login error: ",error.message);
+                console.error("Login failed:", error);
                 setError(error.message||"Login failed");
             }
             finally{

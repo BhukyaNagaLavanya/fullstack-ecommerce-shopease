@@ -13,10 +13,9 @@ function ProductListing() {
             .then((response) => response.json())
             .then((data) => {
                 setBackendProducts(data);
-                console.log("Products from backend: ", data);
             })
             .catch((error) => {
-                console.log("Error fetching products: ", error);
+                console.error("Error fetching products:", error);
             });
     }, []);
 

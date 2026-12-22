@@ -6,22 +6,27 @@ const CartContext=createContext(null);
 const API_URL=`${API_BASE_URL}/api/cart`;
 
 // Get the latest CSRF token
-async function getCsrfToken(){
-    const response=await fetch("${API_BASE_URL}/api/customers/csrf",
-    {
-        method:"GET",
-        credentials:"include"
-    }
-      );
-      if(!response.ok){
+async function getCsrfToken() {
+    const response = await fetch(
+        `${API_BASE_URL}/api/customers/csrf`,
+        {
+            method: "GET",
+            credentials: "include",
+            cache: "no-store"
+        }
+    );
+
+    if (!response.ok) {
         throw new Error("Failed to get CSRF token");
-      }
-      const cookie=document.cookie.split("; ")
-      .find(row=>row.startsWith("XSRF-TOKEN="));
-      if(!cookie){
-        throw new Error("CSRF token not found");
-      }
-      return decodeURIComponent(cookie.split("=")[1]);
+    }
+
+    const csrfToken = await response.text();
+
+    if (!csrfToken) {
+        throw new Error("CSRF token not received");
+    }
+
+    return csrfToken;
 }
 // Send POST, PUT and DELETE requests
 async function sendCartRequest(url,method,body=null){

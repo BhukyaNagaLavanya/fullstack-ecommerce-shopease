@@ -9,6 +9,7 @@ frontend/.env.*
 backend/target/
 backend/.env
 backend/.env.*
+backend/uploads/
 
 # Secrets
 .env

@@ -5,33 +5,24 @@ import { ArrowLeft, Package, XCircle } from "lucide-react";
 import "./MyOrders.css";
 import API_BASE_URL from "../../config/api";
 
-function getCookie(name) {
-  const cookies = document.cookie.split("; ");
-
-  const cookie = cookies.find((item) =>
-    item.startsWith(`${name}=`)
-  );
-
-  return cookie ? decodeURIComponent(cookie.split("=")[1]) : null;
-}
-
 async function getCsrfToken() {
   const response = await fetch(
     `${API_BASE_URL}/api/customers/csrf`,
     {
       method: "GET",
       credentials: "include",
+      cache: "no-store",
     }
   );
 
   if (!response.ok) {
-    throw new Error("Unable to get security token");
+    throw new Error("Unable to get CSRF token");
   }
 
-  const token = getCookie("XSRF-TOKEN");
+  const token = await response.text();
 
   if (!token) {
-    throw new Error("CSRF token not found");
+    throw new Error("CSRF token not received");
   }
 
   return token;

@@ -21,11 +21,11 @@ export function AuthProvider({children}){
                     setCustomer(customerData);
                 }
                 else{
+                    console.error("Authentication check failed:", error);
                     setCustomer(null);
                 }
             }
             catch(error){
-                console.log("Authentication check failed ",error);
                 setCustomer(null);
             }
             finally{
