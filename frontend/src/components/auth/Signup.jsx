@@ -7,14 +7,22 @@ import API_BASE_URL from "../../config/api";
 
 // Request CSRF token from Spring Boot
 async function getCsrfToken() {
-    const response = await fetch(
-        `${API_BASE_URL}/api/customers/csrf`,
-        {
+    const url = `${API_BASE_URL}/api/customers/csrf`;
+
+    let response = await fetch(url, {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store"
+    });
+
+    // First request may initialize the cookie.
+    if (response.status === 204) {
+        response = await fetch(url, {
             method: "GET",
             credentials: "include",
             cache: "no-store"
-        }
-    );
+        });
+    }
 
     if (!response.ok) {
         throw new Error("Unable to get CSRF token");
