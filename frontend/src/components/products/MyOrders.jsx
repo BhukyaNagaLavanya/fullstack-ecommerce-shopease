@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Package, XCircle } from "lucide-react";
 import "./MyOrders.css";
+import API_BASE_URL from "../../config/api";
 
 function getCookie(name) {
   const cookies = document.cookie.split("; ");
@@ -16,7 +17,7 @@ function getCookie(name) {
 
 async function getCsrfToken() {
   const response = await fetch(
-    "http://localhost:8080/api/customers/csrf",
+    `${API_BASE_URL}/api/customers/csrf`,
     {
       method: "GET",
       credentials: "include",
@@ -49,7 +50,7 @@ function MyOrders() {
     const fetchMyOrders = async () => {
       try {
         const response = await fetch(
-          "http://localhost:8080/api/orders/my-orders",
+          `${API_BASE_URL}/api/orders/my-orders`,
           {
             method: "GET",
             credentials: "include",
@@ -87,7 +88,7 @@ function MyOrders() {
       const csrfToken = await getCsrfToken();
 
       const response = await fetch(
-        `http://localhost:8080/api/orders/${orderId}/cancel`,
+        `${API_BASE_URL}/api/orders/${orderId}/cancel`,
         {
           method: "PUT",
           headers: {

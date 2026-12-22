@@ -4,6 +4,7 @@ import { useState } from "react";
 import OrderConfirmation from "./OrderConfirmation";
 import { useCart } from "../../context/CartContext";
 import { useLocation, useNavigate } from "react-router-dom";
+import API_BASE_URL from "../../config/api";
 
 // Read a cookie by its name
 function getCookie(name) {
@@ -23,12 +24,13 @@ function getCookie(name) {
 // Get CSRF token
 async function getCsrfToken() {
     const response = await fetch(
-        "http://localhost:8080/api/customers/csrf",
+        `${API_BASE_URL}/api/customers/csrf`,
         {
             method: "GET",
             credentials: "include"
         }
     );
+    
 
     if (!response.ok) {
         throw new Error("Unable to get CSRF token");
@@ -153,7 +155,7 @@ function Checkout() {
         const csrfToken = await getCsrfToken();
 
         const response = await fetch(
-            "http://localhost:8080/api/orders",
+            `${API_BASE_URL}/api/orders`,
             {
                 method: "POST",
                 headers: {
@@ -195,7 +197,7 @@ function Checkout() {
 
         // Step 3: Create Razorpay order
         const response = await fetch(
-            "http://localhost:8080/api/payments/create-order",
+            `${API_BASE_URL}/api/payments/create-order`,
             {
                 method: "POST",
                 headers: {
@@ -235,7 +237,7 @@ function Checkout() {
 
                     // Step 6: Verify payment with backend
                     const verifyResponse = await fetch(
-                        "http://localhost:8080/api/payments/verify",
+                        `${API_BASE_URL}/api/payments/verify`,
                         {
                             method: "POST",
                             headers: {

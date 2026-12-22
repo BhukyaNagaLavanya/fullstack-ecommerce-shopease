@@ -1,4 +1,5 @@
 import {createContext,useContext,useState,useEffect} from "react";
+import API_BASE_URL from "../config/api";
 // 1. Create AuthContext
 const AuthContext=createContext();
 // 2. Create AuthProvider
@@ -7,10 +8,11 @@ export function AuthProvider({children}){
      // Track authentication checking
     const[loading,setLoading]=useState(true);
     // Check whether customer is already logged in
+    
     useEffect(()=>{
         const checkAuthentication=async()=>{
             try{
-                const response=await fetch("http://localhost:8080/api/customers/profile",{
+                const response=await fetch(`${API_BASE_URL}/api/customers/profile`,{
                     method:"GET",
                     credentials:"include"
                 });

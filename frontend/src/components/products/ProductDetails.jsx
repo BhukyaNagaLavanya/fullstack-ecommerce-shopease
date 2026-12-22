@@ -6,6 +6,7 @@ import "./ProductDetails.css";
 
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api";
 
 function ProductDetails() {
 
@@ -27,7 +28,7 @@ function ProductDetails() {
         setLoading(true);
         setError("");
 
-        fetch(`http://localhost:8080/api/products/${id}`)
+        fetch(`${API_BASE_URL}/api/products/${id}`)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Product not found");
@@ -47,6 +48,7 @@ function ProductDetails() {
             });
 
     }, [id]);
+    
 
     // Go back to previous page
     const handleBack = () => {

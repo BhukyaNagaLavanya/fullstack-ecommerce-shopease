@@ -1,4 +1,4 @@
-
+import API_BASE_URL from "../../config/api";
 import { useNavigate } from "react-router-dom";
 import "./Signup.css";
 import { useState } from "react";
@@ -17,7 +17,7 @@ function getCookie(name){
 }
 
 async function getCsrfToken(){
-    const response=await fetch("http://localhost:8080/api/customers/csrf",{
+    const response=await fetch(`${API_BASE_URL}/api/customers/csrf`,{
         method:"GET",
         credentials:"include"
     });
@@ -49,7 +49,7 @@ function Login() {
 
             try{
                 const csrfToken=await getCsrfToken();
-                const response=await fetch("http://localhost:8080/api/customers/login",
+                const response=await fetch(`${API_BASE_URL}/api/customers/login`,
                     {
                         method:"POST",
                         headers:{
@@ -74,7 +74,7 @@ function Login() {
             await getCsrfToken();
              // Step 4: Fetch complete customer profile
             const profileResponse = await fetch(
-                "http://localhost:8080/api/customers/profile",
+                `${API_BASE_URL}/api/customers/profile`,
                 {
                     method: "GET",
                     credentials: "include"

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, CheckCircle } from "lucide-react";
 import "./OrderTracking.css";
+import API_BASE_URL from "../../config/api";
 
 function OrderTracking() {
 
@@ -20,12 +21,13 @@ function OrderTracking() {
             try {
 
                 const response = await fetch(
-                    `http://localhost:8080/api/orders/${orderId}/tracking`,
+                    `${API_BASE_URL}/api/orders/${orderId}/tracking`,
                     {
                         method: "GET",
                         credentials: "include"
                     }
                 );
+                
 
                 if (!response.ok) {
                     throw new Error("Unable to fetch tracking details");

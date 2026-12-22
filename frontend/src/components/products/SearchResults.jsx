@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import ProductCard from "./ProductCard";
 import "./ProductListing.css";
+import API_BASE_URL from "../../config/api";
 
 // Parent categories and their actual database subcategories
 const categoryMappings = [
@@ -180,7 +181,7 @@ const selectedSubcategories = subcategoriesParam
 
     // Fetch products from Spring Boot backend
     useEffect(() => {
-        fetch("http://localhost:8080/api/products")
+        fetch(`${API_BASE_URL}/api/products`)
             .then((response) => response.json())
             .then((data) => setBackendProducts(data))
             .catch((error) =>

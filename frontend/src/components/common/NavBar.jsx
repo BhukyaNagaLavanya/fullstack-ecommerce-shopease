@@ -14,6 +14,7 @@ import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
+import API_BASE_URL from "../../config/api";
 
 // Read a cookie by its name
 function getCookie(name) {
@@ -33,7 +34,7 @@ function getCookie(name) {
 // Get CSRF token
 async function getCsrfToken() {
     const response = await fetch(
-        "http://localhost:8080/api/customers/csrf",
+        `${API_BASE_URL}/api/customers/csrf`,
         {
             method: "GET",
             credentials: "include"
@@ -101,7 +102,7 @@ function NavBar() {
             const csrfToken = await getCsrfToken();
 
             const response = await fetch(
-                "http://localhost:8080/api/customers/logout",
+                `${API_BASE_URL}/api/customers/logout`,
                 {
                     method: "POST",
                     headers: {

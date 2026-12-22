@@ -2,14 +2,14 @@
 import { useState, useEffect } from 'react';
 import "./ProductListing.css";
 import ProductCard from './ProductCard';
+import API_BASE_URL from '../../config/api';
 
 function ProductListing() {
 
     const [backendProducts, setBackendProducts] = useState([]);
-
     // Fetch all products from backend
     useEffect(() => {
-        fetch("http://localhost:8080/api/products")
+        fetch(`${API_BASE_URL}/api/products`)
             .then((response) => response.json())
             .then((data) => {
                 setBackendProducts(data);

@@ -3,6 +3,7 @@ import { User, Mail, Phone, Package,Camera } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import "./Profile.css";
+import API_BASE_URL from "../../config/api";
 
 function Profile() {
     const { customer, setCustomer } = useAuth();
@@ -11,13 +12,14 @@ function Profile() {
         // Get the latest CSRF token
     const getCsrfToken = async () => {
     const response = await fetch(
-        "http://localhost:8080/api/customers/csrf",
+        `${API_BASE_URL}/api/customers/csrf`,
         {
             method: "GET",
             credentials: "include",
             cache: "no-store"
         }
     );
+    
 
     if (!response.ok) {
         throw new Error("Failed to get CSRF token");
@@ -81,7 +83,7 @@ function Profile() {
 
             // Send image to Spring Boot
             const response = await fetch(
-                "http://localhost:8080/api/customers/profile/image",
+                `${API_BASE_URL}/api/customers/profile/image`,
                 {
                     method: "POST",
                     credentials: "include",
@@ -99,7 +101,7 @@ function Profile() {
 
             // Fetch updated customer profile
             const profileResponse = await fetch(
-                "http://localhost:8080/api/customers/profile",
+                `${API_BASE_URL}/api/customers/profile`,
                 {
                     method: "GET",
                     credentials: "include"
@@ -138,7 +140,7 @@ function Profile() {
                  <div className="profile-avatar">
                     {customer?.profileImage ? (
                         <img
-                            src={`http://localhost:8080${customer.profileImage}`}
+                            src={`${API_BASE_URL}${customer.profileImage}`}
                             alt="Profile"
                         />
                     ) : (

@@ -1,6 +1,7 @@
 import {useNavigate} from "react-router-dom";
 import { useState } from "react";
  import "./Signup.css";
+import API_BASE_URL from "../../config/api";
  // Read a cookie by its name
 function getCookie(name) {
     const cookies = document.cookie.split(";");
@@ -15,10 +16,11 @@ function getCookie(name) {
 
     return null;
 }
+
 // Request CSRF token from Spring Boot
 async function getCsrfToken() {
     const response = await fetch(
-        "http://localhost:8080/api/customers/csrf",
+        `${API_BASE_URL}/api/customers/csrf`,
         {
             method: "GET",
             credentials: "include"
@@ -69,7 +71,7 @@ function Signup() {
         try{
             // Get CSRF token before signup
             const csrfToken = await getCsrfToken();
-            const response=await fetch("http://localhost:8080/api/customers/signup",
+            const response=await fetch(`${API_BASE_URL}/api/customers/signup`,
                { method:"POST",
                 headers:{
                     "Content-Type":"application/json",

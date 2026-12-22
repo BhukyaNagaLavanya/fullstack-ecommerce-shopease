@@ -1,12 +1,13 @@
 import {useState,useContext,createContext,useEffect} from "react";
 import { useAuth } from "./AuthContext";
+import API_BASE_URL from "../config/api";
 
 const CartContext=createContext(null);
-const API_URL="http://localhost:8080/api/cart";
+const API_URL=`${API_BASE_URL}/api/cart`;
 
 // Get the latest CSRF token
 async function getCsrfToken(){
-    const response=await fetch("http://localhost:8080/api/customers/csrf",
+    const response=await fetch("${API_BASE_URL}/api/customers/csrf",
     {
         method:"GET",
         credentials:"include"
