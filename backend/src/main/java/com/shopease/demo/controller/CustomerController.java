@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -22,6 +21,10 @@ import com.shopease.demo.dto.SignupRequestDTO;
 import com.shopease.demo.entity.Customer;
 import com.shopease.demo.service.CustomerService;
 import com.shopease.demo.service.JwtService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfToken;
 
 @RestController
@@ -71,13 +74,18 @@ public class CustomerController {
 
 	@GetMapping("/csrf")
 	public ResponseEntity<String> getCsrfToken(
-			@CookieValue(name = "XSRF-TOKEN", required = false) String csrfToken) {
+			HttpServletRequest request,
+			HttpServletResponse response,
+			CookieCsrfTokenRepository csrfTokenRepository) {
+
+		CsrfToken csrfToken = csrfTokenRepository.loadToken(request);
 
 		if (csrfToken == null) {
-			return ResponseEntity.status(403).body("CSRF cookie not found");
+			csrfToken = csrfTokenRepository.generateToken(request);
+			csrfTokenRepository.saveToken(csrfToken, request, response);
 		}
 
-		return ResponseEntity.ok(csrfToken);
+		return ResponseEntity.ok(csrfToken.getToken());
 	}
 
 	@GetMapping("/profile")

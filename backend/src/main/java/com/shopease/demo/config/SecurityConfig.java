@@ -19,11 +19,21 @@ import com.shopease.demo.service.JwtService;
 
 import jakarta.servlet.DispatcherType;
 
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+
 @Configuration
 public class SecurityConfig {
 	@Bean
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
+	}
+
+	@Bean
+	public CookieCsrfTokenRepository csrfTokenRepository() {
+		CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+
+		repository.setCookiePath("/");
+		return repository;
 	}
 
 	@Bean
@@ -51,7 +61,9 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService) throws Exception {
 		http
 
-				.csrf(csrf -> csrf.spa())
+				.csrf(csrf -> csrf
+						.spa()
+						.csrfTokenRepository(csrfTokenRepository()))
 				.cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
 				// We don't want server-side login sessions
