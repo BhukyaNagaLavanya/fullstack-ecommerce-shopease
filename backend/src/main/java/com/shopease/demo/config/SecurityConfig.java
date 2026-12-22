@@ -25,69 +25,67 @@ public class SecurityConfig {
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
 	}
+
 	@Bean
 	public CorsConfigurationSource corsConfigurationSource() {
-		CorsConfiguration configuration=new CorsConfiguration();
+		CorsConfiguration configuration = new CorsConfiguration();
 		// Allow requests from React frontend
-		configuration.setAllowedOrigins(
-				List.of("http://localhost:5173")
-				);
+		configuration.setAllowedOrigins(List.of(
+				"http://localhost:5173",
+				"https://shopease-frontend-vs5k.onrender.com"));
 		// Allow these HTTP methods
 		configuration.setAllowedMethods(
-				List.of("GET","POST","PUT","DELETE","OPTIONS")
-				);
-		 // Allow these request headers
+				List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+		// Allow these request headers
 		configuration.setAllowedHeaders(
-				List.of("Content-Type","X-XSRF-TOKEN")
-				);
+				List.of("Content-Type", "X-XSRF-TOKEN"));
 		configuration.setAllowCredentials(true);
-		UrlBasedCorsConfigurationSource source=new UrlBasedCorsConfigurationSource();
+		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 		source.registerCorsConfiguration("/**", configuration);
 		return source;
-		
+
 	}
-	
-	
-	
+
 	// Configure Spring Security
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http,JwtService jwtService) throws Exception{
+	public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService) throws Exception {
 		http
-		 
-		.csrf(csrf->csrf.spa())
-		.cors(cors->
-		cors.configurationSource(corsConfigurationSource()))
-		
-		// We don't want server-side login sessions
-		.sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-		// Disable Spring's default login mechanisms
-		.formLogin(form->form.disable())
-		.httpBasic(basic->basic.disable())
-		.addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class)
-		
-		 // Temporarily allow all end points
-		.authorizeHttpRequests(auth->auth
-				 // Allow Spring Boot to display actual errors
-			    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-				// Public APIs
-				.requestMatchers(
-						"/api/customers/signup",
-						"/api/customers/login",
-						"/api/customers/csrf").permitAll()
-				 // Anyone can view products
-                .requestMatchers(
-                    HttpMethod.GET, "/api/products/**"
-                ).permitAll()
-             // Anyone can view uploaded profile images
-                .requestMatchers(
-                    HttpMethod.GET, "/uploads/**"
-                ).permitAll()
 
-				// Protected APIs
-				.requestMatchers("/api/orders/**",
-						"/api/cart",
-	                    "/api/cart/**").authenticated()
-				.anyRequest().authenticated());
+				.csrf(csrf -> csrf.spa())
+				.cors(cors -> cors.configurationSource(corsConfigurationSource()))
+
+				// We don't want server-side login sessions
+				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+				// Disable Spring's default login mechanisms
+				.formLogin(form -> form.disable())
+				.httpBasic(basic -> basic.disable())
+				.addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class)
+
+				// Temporarily allow all end points
+				.authorizeHttpRequests(auth -> auth
+						// Allow Spring Boot to display actual errors
+						.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+						// Public APIs
+						.requestMatchers(
+								"/api/customers/signup",
+								"/api/customers/login",
+								"/api/customers/csrf")
+						.permitAll()
+						// Anyone can view products
+						.requestMatchers(
+								HttpMethod.GET, "/api/products/**")
+						.permitAll()
+						// Anyone can view uploaded profile images
+						.requestMatchers(
+								HttpMethod.GET, "/uploads/**")
+						.permitAll()
+
+						// Protected APIs
+						.requestMatchers("/api/orders/**",
+								"/api/cart",
+								"/api/cart/**")
+						.authenticated()
+						.anyRequest().authenticated());
 		return http.build();
 	}
 
