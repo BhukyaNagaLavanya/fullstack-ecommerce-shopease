@@ -22,6 +22,7 @@ import com.shopease.demo.dto.SignupRequestDTO;
 import com.shopease.demo.entity.Customer;
 import com.shopease.demo.service.CustomerService;
 import com.shopease.demo.service.JwtService;
+import org.springframework.security.web.csrf.CsrfToken;
 
 @RestController
 @RequestMapping("/api/customers")
@@ -70,13 +71,19 @@ public class CustomerController {
 
 	@GetMapping("/csrf")
 	public ResponseEntity<String> getCsrfToken(
-			@CookieValue(name = "XSRF-TOKEN", required = false) String csrfToken) {
+			@CookieValue(name = "XSRF-TOKEN", required = false) String token,
+			CsrfToken csrfToken) {
 
-		if (csrfToken == null) {
+		// Force Spring Security to generate the token if it doesn't exist
+		csrfToken.getToken();
+
+		// First request: cookie is being generated
+		if (token == null) {
 			return ResponseEntity.noContent().build();
 		}
 
-		return ResponseEntity.ok(csrfToken);
+		// Return the raw token from the cookie
+		return ResponseEntity.ok(token);
 	}
 
 	@GetMapping("/profile")
