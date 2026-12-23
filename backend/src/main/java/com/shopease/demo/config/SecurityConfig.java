@@ -2,6 +2,7 @@ package com.shopease.demo.config;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.*;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -29,10 +30,17 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	public CookieCsrfTokenRepository csrfTokenRepository() {
+	public CookieCsrfTokenRepository csrfTokenRepository(
+			@Value("${COOKIE_SECURE:false}") boolean cookieSecure) {
+
 		CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
 
-		repository.setCookiePath("/");
+		repository.setCookieCustomizer(cookie -> {
+			cookie.path("/");
+			cookie.sameSite(cookieSecure ? "None" : "Lax");
+			cookie.secure(cookieSecure);
+		});
+
 		return repository;
 	}
 
@@ -58,12 +66,15 @@ public class SecurityConfig {
 
 	// Configure Spring Security
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService) throws Exception {
+	public SecurityFilterChain securityFilterChain(
+			HttpSecurity http,
+			JwtService jwtService,
+			CookieCsrfTokenRepository csrfTokenRepository) throws Exception {
 		http
 
 				.csrf(csrf -> csrf
 						.spa()
-						.csrfTokenRepository(csrfTokenRepository()))
+						.csrfTokenRepository(csrfTokenRepository))
 				.cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
 				// We don't want server-side login sessions
