@@ -53,7 +53,7 @@ public class CustomerController {
 		ResponseCookie cookie = ResponseCookie.from("access_token", token)
 				.httpOnly(true)
 				.secure(cookieSecure)
-				.sameSite("Lax")
+				.sameSite(cookieSecure ? "None" : "Lax")
 				.path("/")
 				.maxAge(Duration.ofMillis(jwtExpiration))
 				.build();
@@ -96,7 +96,7 @@ public class CustomerController {
 		ResponseCookie cookie = ResponseCookie.from("access_token", "")
 				.httpOnly(true)
 				.secure(cookieSecure)
-				.sameSite("lax")
+				.sameSite(cookieSecure ? "None" : "Lax")
 				.path("/")
 				.maxAge(Duration.ZERO)
 				.build();
