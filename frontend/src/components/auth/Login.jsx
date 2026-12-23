@@ -5,18 +5,33 @@ import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 
 
-async function getCsrfToken(){
-    const response=await fetch(`${API_BASE_URL}/api/customers/csrf`,{
-        method:"GET",
-        credentials:"include"
+async function getCsrfToken() {
+    const url = `${API_BASE_URL}/api/customers/csrf`;
+
+    let response = await fetch(url, {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store"
     });
-    if(!response.ok){
-        throw new Error("unable to get csrf token");
+
+    if (response.status === 204) {
+        response = await fetch(url, {
+            method: "GET",
+            credentials: "include",
+            cache: "no-store"
+        });
     }
-    const csrfToken=await response.text();
-    if(!csrfToken){
-        throw new Error("CSRF token cookie not found");
+
+    if (!response.ok) {
+        throw new Error("Unable to get CSRF token");
     }
+
+    const csrfToken = await response.text();
+
+    if (!csrfToken) {
+        throw new Error("CSRF token not received");
+    }
+
     return csrfToken;
 }
 
